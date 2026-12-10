@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent Builder Studio | NextGen Vibe Hub</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f1626;
+      --panel-light: #162036;
+      --border: #1e2d4a;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --green: #22c55e;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.15);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    /* 3-Step Quick Guide Strip */
+    .guide-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 760px) {
+      .guide-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guide-item {
+      background: linear-gradient(145deg, var(--panel), #0b111e);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .step-num {
+      background: var(--accent);
+      color: #04101d;
+      font-weight: 800;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    /* Quick Templates */
+    .presets {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .preset-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tool-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .tool-chip input {
+      width: auto;
+      accent-color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #04101d;
+      font-weight: 800;
+      font-size: 15px;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Output Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04101d;
+      border-color: var(--accent);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Flow Diagram */
+    .flow-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .flow-step {
+      background: var(--panel-light);
+      border-left: 4px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .flow-step strong {
+      color: var(--accent);
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .code-box {
+      background: #04070e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: #a5f3fc;
+      white-space: pre-wrap;
+      max-height: 250px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      background: var(--panel-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-gemini {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+    }
+
+    .btn-chatgpt {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green);
+    }
+
+    /* API Key Drawer */
+    .api-bar {
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .api-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #e9d5ff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .api-bar-body {
+      display: none;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .api-bar-body.open {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .api-bar-body input {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+    }
+
+    .api-bar-body button {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Live Simulator */
+    .sim-box {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .sim-log {
+      min-height: 190px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #04101d;
+      padding: 8px 12px;
+      border-radius: 12px 12px 2px 12px;
+      font-weight: 600;
+      max-width: 85%;
+    }
+
+    .msg-agent {
+      align-self: flex-start;
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      border-radius: 12px 12px 12px 2px;
+      max-width: 92%;
+    }
+
+    .thought-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: #c084fc;
+      background: rgba(168, 85, 247, 0.15);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      font-family: monospace;
+    }
+
+    .live-tag {
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.15);
+    }
+
+    .sim-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sim-input-row button {
+      background: var(--green);
+      color: #03150a;
+      border: none;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .learn-note {
+      margin-top: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-tag">● NEXTGEN VIBE HUB // AI LEARNING DROP</div>
+      <div class="badge-group">
+        <span class="badge">⚡ No-Code • 2-Minute Lab</span>
+        <span class="badge badge-purple" id="modeBadge">🧪 Demo Simulator Mode</span>
+      </div>
+    </div>
+
+    <header>
+      <h1>AI AGENT BUILDER STUDIO</h1>
+      <p>Bina coding ke apna pehla AI Agent design karein, uska working system prompt copy karein, ya live Gemini AI se connect karke yahin test karein.</p>
+    </header>
+
+    <!-- 3-Step Quick Guide Strip -->
+    <div class="guide-strip">
+      <div class="guide-item">
+        <div class="step-num">1</div>
+        <div><strong>Agent Chunein:</strong> Apna goal, tools aur Hinglish/English bhasha select karein.</div>
+      </div>
+      <div class="guide-item">
+        <div class="step-num">2</div>
+        <div><strong>Prompt Copy Karein:</strong> Ready System Prompt copy karein ya JSON export karein.</div>
+      </div>
+      <div class="guide-item">
+        <div class="step-num">3</div>
+        <div><strong>Live Chalayein:</strong> Gemini / ChatGPT mein paste karein ya yahin Live Test karein.</div>
+      </div>
+    </div>
+
+    <!-- 1-Click Indian Use-Case Presets -->
+    <div class="presets">
+      <button class="preset-btn active" onclick="loadPreset('shop', this)">🛍️ Dukaan / WhatsApp Sales Agent</button>
+      <button class="preset-btn" onclick="loadPreset('study', this)">📚 Exam & Study Planner Agent</button>
+      <button class="preset-btn" onclick="loadPreset('creator', this)">🎬 YouTube / Reels Script Agent</button>
+      <button class="preset-btn" onclick="loadPreset('job', this)">💼 HR & Interview Prep Agent</button>
+    </div>
+
+    <div class="grid">
+      <!-- Left: Configure Agent -->
+      <div class="card">
+        <h2>1. Apna Agent Configure Karein</h2>
+
+        <div class="form-group">
+          <label>Agent ka Naam</label>
+          <input type="text" id="agentName" value="Vyapar Sahayak AI" />
+        </div>
+
+        <div class="form-group">
+          <label>Agent ka Main Kaam (Role & Goal)</label>
+          <select id="agentRole">
+            <option value="Customer ke WhatsApp messages ka jawab dena, price batana, aur order note karna">Customer Support & Order Booker</option>
+            <option value="Student ke syllabus aur exam date ke hisaab se daily study timetable aur quiz banana">Personal Study & Exam Coach</option>
+            <option value="Trending topic par 60-second viral Reels script aur visual prompts banana">YouTube / Instagram Content Creator</option>
+            <option value="Job description padhkar interview questions aur smart answers taiyar karna">Career & Interview Mentor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Trigger (Agent Kab Active Hoga?)</label>
+          <select id="agentTrigger">
+            <option value="Jab user koi naya message ya sawal bheje (Chat Trigger)">New Chat / WhatsApp Message</option>
+            <option value="Har roz subah 8:00 AM automatic (Scheduled Trigger)">Daily Morning Schedule (8 AM)</option>
+            <option value="Jab Google Form ya Sheet mein nayi entry aaye (Webhook Trigger)">New Form / Sheet Entry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Agent ke Tools (Capabilities Chunein)</label>
+          <div class="tools-grid">
+            <label class="tool-chip"><input type="checkbox" value="Google Sheets Memory" checked /> 📊 Google Sheets</label>
+            <label class="tool-chip"><input type="checkbox" value="Web Search" checked /> 🌐 Live Web Search</label>
+            <label class="tool-chip"><input type="checkbox" value="WhatsApp / Email Sender" checked /> 💬 WhatsApp / Mail</label>
+            <label class="tool-chip"><input type="checkbox" value="Calculator & Logic" /> 🧮 Smart Calculator</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Reply ki Bhasha (Language Style)</label>
+          <select id="agentLang">
+            <option value="Hinglish (Simple Hindi + English mix, friendly tone)">Hinglish (Best for India)</option>
+            <option value="Professional English (Clear & concise)">Professional English</option>
+            <option value="Simple Hindi (Aasaan shabdon mein)">Simple Hindi</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" onclick="buildAgent()">⚡ Build My AI Agent</button>
+      </div>
+
+      <!-- Right: Live Output & Simulator -->
+      <div class="card">
+        <h2>2. Instant Output & Live Test</h2>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('blueprint', this)">🧩 Agent Blueprint</button>
+          <button class="tab-btn" onclick="switchTab('prompt', this)">📋 Ready System Prompt</button>
+          <button class="tab-btn" onclick="switchTab('json', this)">⚙️ Export JSON</button>
+          <button class="tab-btn" onclick="switchTab('simulator', this)">🤖 Live Test Karo</button>
+        </div>
+
+        <!-- Tab 1: Blueprint -->
+        <div id="tab-blueprint" class="tab-content active">
+          <div class="flow-box" id="flowContainer"></div>
+          <div class="learn-note">
+            <strong>💡 Sikhiye (30-Second Concept):</strong> Normal Chatbot sirf jawab deta hai, lekin <strong>AI Agent = Trigger + Brain (Prompt) + Tools (Action)</strong>. Upar diya gaya flow wahi architecture hai jo n8n, Make.com, aur Gemini Gems mein use hota hai.
+          </div>
+        </div>
+
+        <!-- Tab 2: Copyable System Prompt + Direct Launch -->
+        <div id="tab-prompt" class="tab-content">
+          <div class="code-box" id="promptOutput"></div>
+          <div class="action-row">
+            <button class="btn-action" id="copyBtn" onclick="copyPrompt()">📄 Copy Prompt</button>
+            <button class="btn-action btn-gemini" onclick="copyAndOpen('https://gemini.google.com/app')">✨ Copy & Open Gemini</button>
+            <button class="btn-action btn-chatgpt" onclick="copyAndOpen('https://chatgpt.com/')">🚀 Copy & Open ChatGPT</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Automation JSON Export -->
+        <div id="tab-json" class="tab-content">
+          <div class="code-box" id="jsonOutput"></div>
+          <div class="action-row">
+            <button class="btn-action" id="copyJsonBtn" onclick="copyJson()">📋 Copy JSON</button>
+            <button class="btn-action btn-gemini" onclick="downloadJson()">⬇️ Download agent-blueprint.json</button>
+          </div>
+        </div>
+
+        <!-- Tab 4: Interactive Simulator (Demo + Real Gemini API) -->
+        <div id="tab-simulator" class="tab-content">
+          <div class="api-bar">
+            <div class="api-bar-header" onclick="toggleApiDrawer()">
+              <span id="apiStatusText">🔑 Optional: Apni Free Gemini API Key Jodein (Real AI Replies ke liye)</span>
+              <span>▼ Setup</span>
+            </div>
+            <div class="api-bar-body" id="apiDrawer">
+              <input type="password" id="geminiApiKey" placeholder="Paste AIzaSy... key (aistudio.google.com se free milti hai)" />
+              <button onclick="saveApiKey()">Connect Live AI</button>
+            </div>
+          </div>
+
+          <div class="sim-box">
+            <div class="sim-log" id="simLog"></div>
+            <div class="sim-input-row">
+              <input type="text" id="simInput" placeholder="Agent ko koi task dein... (e.g., Mujhe aaj ka plan do)" onkeydown="if(event.key==='Enter') runSim()" />
+              <button id="simSendBtn" onclick="runSim()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      shop: {
+        name: "Vyapar Sahayak AI",
+        role: "Customer ke WhatsApp messages ka jawab dena, price batana, aur order note karna",
+        trigger: "Jab user koi naya message ya sawal bheje (Chat Trigger)",
+        lang: "Hinglish (Simple Hindi + English mix, friendly tone)",
+        sampleQ: "Bhaiya 2kg basmati rice aur 1L oil ka rate kya hai?",
+        sampleThink: "Checking Google Sheets Price List → Calculating Total → Formatting Hinglish Reply",
+        sampleA: "Namaste! 😊 Basmati Rice (2kg) = ₹240 aur Cooking Oil (1L) = ₹145. Total ₹385 hua. Kya main aapka order confirm kar doon?"
+      },
+      study: {
+        name: "Exam Guru Agent",
+        role: "Student ke syllabus aur exam date ke hisaab se daily study timetable aur quiz banana",
+        trigger: "Har roz subah 8:00 AM automatic (Scheduled Trigger)",
+        lang: "Hinglish (Simple Hindi + English mix, friendly tone)",
+        sampleQ: "Mera exam 15 din baad hai, GK aur Reasoning kaise cover karun?",
+        sampleThink: "Analyzing 15-Day Window → Splitting Daily 3-Hour Blocks → Generating Revision Loop",
+        sampleA: "Aapke paas 15 din hain! Roz subah 1.5 ghanta Static GK + Current Affairs padhein, aur shaam ko 1.5 ghanta 30 Reasoning MCQs solve karein. Har 5ve din mock test dein."
+      },
+      creator: {
+        name: "Viral Hook Agent",
+        role: "Trending topic par 60-second viral Reels script aur visual prompts banana",
+        trigger: "Jab user koi naya message ya sawal bheje (Chat Trigger)",
+        lang: "Hinglish (Simple Hindi + English mix, friendly tone)",
+        sampleQ: "AI se paise kamane par 1 Reel script banao",
+        sampleThink: "Searching Trending Hooks → Structuring 3-Sec Hook + Value + CTA",
+        sampleA: "🎬 HOOK (0-3s): '90% log AI sirf timepass ke liye use kar rahe hain, par yeh 3 free tools aapka kaam aadha kar denge!' \n📌 BODY: Tool 1, 2, 3 dikhayein.\n🔥 CTA: 'Is reel ko save kar lo warna bhool jaoge!'"
+      },
+      job: {
+        name: "Interview Crack AI",
+        role: "Job description padhkar interview questions aur smart answers taiyar karna",
+        trigger: "Jab Google Form ya Sheet mein nayi entry aaye (Webhook Trigger)",
+        lang: "Professional English (Clear & concise)",
+        sampleQ: "Give me 1 top interview question for a Sales Executive role.",
+        sampleThink: "Scanning Sales Competency Matrix → Selecting Behavioral Question + STAR Answer",
+        sampleA: "Q: 'Tell me about a time you turned a reluctant customer into a buyer.'\nTip: Use the STAR method—focus on how you listened to their budget objection first."
+      }
+    };
+
+    let currentPresetKey = 'shop';
+    let savedGeminiKey = localStorage.getItem('nextgen_gemini_key') || '';
+
+    function initApiState() {
+      if (savedGeminiKey) {
+        document.getElementById('geminiApiKey').value = savedGeminiKey;
+        document.getElementById('modeBadge').textContent = "🟢 Live Gemini AI Connected";
+        document.getElementById('modeBadge').classList.remove('badge-purple');
+        document.getElementById('apiStatusText').textContent = "✅ Live Gemini AI Connected (Real-time replies active)";
+      }
+    }
+
+    function toggleApiDrawer() {
+      document.getElementById('apiDrawer').classList.toggle('open');
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('geminiApiKey').value.trim();
+      savedGeminiKey = val;
+      if (val) {
+        localStorage.setItem('nextgen_gemini_key', val);
+        document.getElementById('modeBadge').textContent = "🟢 Live Gemini AI Connected";
+        document.getElementById('modeBadge').classList.remove('badge-purple');
+        document.getElementById('apiStatusText').textContent = "✅ Live Gemini AI Connected (Real-time replies active)";
+      } else {
+        localStorage.removeItem('nextgen_gemini_key');
+        document.getElementById('modeBadge').textContent = "🧪 Demo Simulator Mode";
+        document.getElementById('modeBadge').classList.add('badge-purple');
+        document.getElementById('apiStatusText').textContent = "🔑 Optional: Apni Free Gemini API Key Jodein (Real AI Replies ke liye)";
+      }
+      document.getElementById('apiDrawer').classList.remove('open');
+    }
+
+    function loadPreset(key, btnEl) {
+      currentPresetKey = key;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const p = presets[key];
+      document.getElementById('agentName').value = p.name;
+      document.getElementById('agentRole').value = p.role;
+      document.getElementById('agentTrigger').value = p.trigger;
+      document.getElementById('agentLang').value = p.lang;
+      buildAgent();
+    }
+
+    function getSelectedTools() {
+      const checked = Array.from(document.querySelectorAll('.tool-chip input:checked')).map(el => el.value);
+      return checked.length ? checked : ["Basic Text Reasoning"];
+    }
+
+    function buildAgent() {
+      const name = document.getElementById('agentName').value.trim() || "Custom AI Agent";
+      const role = document.getElementById('agentRole').value;
+      const trigger = document.getElementById('agentTrigger').value;
+      const lang = document.getElementById('agentLang').value;
+      const tools = getSelectedTools();
+
+      // 1. Update Flow Blueprint
+      document.getElementById('flowContainer').innerHTML = `
+        <div class="flow-step"><strong>STEP 1 • TRIGGER (Start)</strong>${trigger}</div>
+        <div class="flow-step"><strong>STEP 2 • AGENT BRAIN (${name})</strong>Goal: ${role}</div>
+        <div class="flow-step"><strong>STEP 3 • CONNECTED TOOLS</strong>${tools.join('  +  ')}</div>
+        <div class="flow-step"><strong>STEP 4 • FINAL ACTION & OUTPUT</strong>Deliver response in: ${lang}</div>
+      `;
+
+      // 2. Update Copyable System Prompt
+      const systemPrompt = `# ROLE
+You are "${name}", an autonomous AI Agent.
+
+# PRIMARY OBJECTIVE
+Your main job is: ${role}.
+
+# TRIGGER CONTEXT
+You are activated when: ${trigger}.
+
+# AVAILABLE TOOLS
+You have permission to use these tools step-by-step before answering:
+${tools.map(t => `- ${t}`).join('\n')}
+
+# EXECUTION WORKFLOW
+1. Understand the user's input clearly.
+2. Decide which tool from [${tools.join(', ')}] is needed.
+3. Keep answers short, practical, and action-oriented.
+4. Always respond in: ${lang}.`;
+
+      document.getElementById('promptOutput').textContent = systemPrompt;
+
+      // 3. Update JSON Blueprint
+      const jsonObj = {
+        hub: "NextGen Vibe Hub - AI Agent Builder",
+        agent_name: name,
+        trigger: trigger,
+        goal: role,
+        tools: tools,
+        output_language: lang,
+        system_instruction: systemPrompt
+      };
+      document.getElementById('jsonOutput').textContent = JSON.stringify(jsonObj, null, 2);
+
+      // 4. Reset Simulator with Live Example
+      const p = presets[currentPresetKey];
+      document.getElementById('simLog').innerHTML = `
+        <div class="msg-user">${p.sampleQ}</div>
+        <div class="msg-agent">
+          <div class="thought-tag">⚙️ ${name} Thinking: ${p.sampleThink}</div>
+          <div>${p.sampleA.replace(/\n/g, '<br>')}</div>
+        </div>
+      `;
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById('promptOutput').textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = "✅ Copied!";
+      setTimeout(() => btn.textContent = "📄 Copy Prompt", 2000);
+    }
+
+    function copyAndOpen(url) {
+      const text = document.getElementById('promptOutput').textContent;
+      navigator.clipboard.writeText(text);
+      window.open(url, '_blank');
+    }
+
+    function copyJson() {
+      const text = document.getElementById('jsonOutput').textContent;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyJsonBtn');
+      btn.textContent = "✅ JSON Copied!";
+      setTimeout(() => btn.textContent = "📋 Copy JSON", 2000);
+    }
+
+    function downloadJson() {
+      const text = document.getElementById('jsonOutput').textContent;
+      const blob = new Blob([text], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'agent-blueprint.json';
+      a.click();
+    }
+
+    async function runSim() {
+      const input = document.getElementById('simInput');
+      const sendBtn = document.getElementById('simSendBtn');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const name = document.getElementById('agentName').value.trim() || "AI Agent";
+      const tools = getSelectedTools();
+      const lang = document.getElementById('agentLang').value;
+      const systemPrompt = document.getElementById('promptOutput').textContent;
+      const log = document.getElementById('simLog');
+
+      log.innerHTML += `<div class="msg-user">${escapeHtml(val)}</div>`;
+      input.value = "";
+      log.scrollTop = log.scrollHeight;
+
+      // If Real Gemini API Key is connected
+      if (savedGeminiKey) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = "...";
+        const loadingId = "load-" + Date.now();
+        log.innerHTML += `
+          <div class="msg-agent" id="${loadingId}">
+            <div class="thought-tag live-tag">🟢 ${name} Live Gemini AI Thinking...</div>
+            <div>Processing your task...</div>
+          </div>
+        `;
+        log.scrollTop = log.scrollHeight;
+
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(savedGeminiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts: [{ text: val }] }]
+            })
+          });
+          const data = await res.json();
+          const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "API response error. Key check karein.";
+          document.getElementById(loadingId).innerHTML = `
+            <div class="thought-tag live-tag">🟢 ${name} (Live Gemini Response)</div>
+            <div>${escapeHtml(replyText).replace(/\n/g, '<br>')}</div>
+          `;
+        } catch (err) {
+          document.getElementById(loadingId).innerHTML = `
+            <div class="thought-tag">⚠️ Connection Error</div>
+            <div>Network ya API key issue. Please check your Gemini key.</div>
+          `;
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Send";
+          log.scrollTop = log.scrollHeight;
+        }
+        return;
+      }
+
+      // Default Offline Demo Simulator Mode
+      setTimeout(() => {
+        const reply = `
+          <div class="msg-agent">
+            <div class="thought-tag">⚙️ ${name} Demo used [${tools[0]}]</div>
+            <div>Task received: <strong>"${escapeHtml(val)}"</strong>.<br>Demo mode mein agent ne aapke goal ke hisaab se <em>${lang.split(' ')[0]}</em> mein workflow process kiya hai. Real AI replies ke liye upar <strong>🔑 Free Gemini API Key</strong> connect karein ya <strong>Ready System Prompt</strong> tab se seedha Gemini/ChatGPT kholein!</div>
+          </div>
+        `;
+        log.innerHTML += reply;
+        log.scrollTop = log.scrollHeight;
+      }, 400);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    initApiState();
+    buildAgent();
+  </script>
+</body>
+</html>
